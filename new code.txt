@@ -1,0 +1,119 @@
+
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Load Dataset
+data = pd.read_csv("traffic_accident_50000.csv")
+
+# Remove Duplicates
+data.drop_duplicates(inplace=True)
+
+plt.style.use('ggplot')
+light_blue = '#5DADE2'
+
+city_accidents = data['City'].value_counts()
+
+plt.figure(figsize=(8,5))
+city_accidents.plot(kind='bar', color=light_blue)
+plt.title("Accidents by City")
+plt.xlabel("City")
+plt.ylabel("Number of Accidents")
+plt.xticks(rotation=45)
+plt.show()
+# 2. Accident Severity Distribution
+
+severity = data['Severity'].value_counts()
+
+plt.figure(figsize=(8,5))
+severity.plot(kind='bar', color=light_blue)
+plt.title("Accident Severity Distribution")
+plt.xlabel("Severity")
+plt.ylabel("Count")
+plt.xticks(rotation=0)
+plt.show()
+# 3. Accidents by Weather Condition
+
+weather = data['Weather'].value_counts()
+
+plt.figure(figsize=(8,5))
+weather.plot(kind='bar', color=light_blue)
+plt.title("Accidents by Weather Condition")
+plt.xlabel("Weather")
+plt.ylabel("Number of Accidents")
+plt.xticks(rotation=0)
+plt.show()
+# 4. Accidents by Time of Day
+
+time_accident = data['Time_of_Day'].value_counts()
+
+plt.figure(figsize=(8,5))
+time_accident.plot(kind='bar', color=light_blue)
+plt.title("Accidents by Time of Day")
+plt.xlabel("Time of Day")
+plt.ylabel("Number of Accidents")
+plt.xticks(rotation=0)
+plt.show()
+
+
+# 5. Vehicles Involved in Accidents
+
+vehicles = data['Vehicles_Involved'].value_counts().sort_index()
+
+plt.figure(figsize=(8,5))
+vehicles.plot(kind='bar', color=light_blue)
+plt.title("Vehicles Involved in Accidents")
+plt.xlabel("Number of Vehicles")
+plt.ylabel("Accident Count")
+plt.xticks(rotation=0)
+plt.show()
+
+# 6. Accidents by Month
+
+month_order = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+               'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+month_accident = data['Month'].value_counts().reindex(month_order)
+
+plt.figure(figsize=(10,5))
+month_accident.plot(kind='bar', color=light_blue)
+plt.title("Accidents by Month")
+plt.xlabel("Month")
+plt.ylabel("Number of Accidents")
+plt.xticks(rotation=45)
+plt.show()
+
+# 7. Accidents by Road Type
+
+road = data['Road_Type'].value_counts()
+
+plt.figure(figsize=(8,5))
+road.plot(kind='bar', color=light_blue)
+plt.title("Accidents by Road Type")
+plt.xlabel("Road Type")
+plt.ylabel("Number of Accidents")
+plt.xticks(rotation=0)
+plt.show()
+
+# 8. Speed Limit Distribution
+
+speed = data['Speed_Limit'].value_counts().sort_index()
+
+plt.figure(figsize=(8,5))
+speed.plot(kind='bar', color=light_blue)
+plt.title("Speed Limit Distribution")
+plt.xlabel("Speed Limit")
+plt.ylabel("Frequency")
+plt.xticks(rotation=0)
+plt.show()
+
+# 9. Correlation Heatmap
+
+numeric_data = data.select_dtypes(include=['int64', 'float64'])
+
+plt.figure(figsize=(8,6))
+corr = numeric_data.corr()
+
+sns.heatmap(corr, annot=True, cmap='Blues', fmt='.2f')
+plt.title("Correlation Heatmap")
+plt.show()

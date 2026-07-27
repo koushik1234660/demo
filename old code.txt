@@ -1,0 +1,167 @@
+
+# Step 1: Import Libraries
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Step 2: Create Dataset (50000 rows)
+
+np.random.seed(10)
+
+rows = 50000
+
+data = pd.DataFrame({
+    "Accident_ID": range(1, rows+1),
+    "City": np.random.choice(["Hyderabad","Bangalore","Chennai","Mumbai","Delhi","Kolkata"], rows),
+    "Weather": np.random.choice(["Clear","Rain","Fog","Snow"], rows),
+    "Road_Type": np.random.choice(["Highway","City Road","Rural Road"], rows),
+    "Vehicles_Involved": np.random.randint(1,5, rows),
+    "Casualties": np.random.randint(0,5, rows),
+    "Severity": np.random.choice(["Low","Medium","High"], rows),
+    "Speed_Limit": np.random.choice([40,50,60,80,100], rows),
+    "Time_of_Day": np.random.choice(["Morning","Afternoon","Evening","Night"], rows),
+    "Month": np.random.choice(["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], rows)
+})
+
+# Save dataset
+data.to_csv("traffic_accident_data.csv", index=False)
+
+print("Dataset Created Successfully")
+print()
+
+# Step 3: Load Dataset
+
+data = pd.read_csv("traffic_accident_data.csv")
+
+print("First 5 Rows")
+print(data.head())
+
+print("\nDataset Info")
+print(data.info())
+
+print("\nStatistical Summary")
+print(data.describe())
+
+# Step 4: Check Missing Values
+
+print("\nMissing Values")
+print(data.isnull().sum())
+
+# Step 5: Remove Duplicate Records
+
+data.drop_duplicates(inplace=True)
+
+print("\nDuplicates Removed")
+
+# Step 6: Total Number of Accidents
+
+total_accidents = len(data)
+
+print("\nTotal Accidents:", total_accidents)
+
+# Step 7: Accidents by City
+
+city_accidents = data['City'].value_counts()
+
+print("\nAccidents by City")
+print(city_accidents)
+
+plt.figure()
+city_accidents.plot(kind='bar')
+plt.title("Accidents by City")
+plt.xlabel("City")
+plt.ylabel("Number of Accidents")
+plt.show()
+
+# Step 8: Accident Severity Analysis
+
+severity = data['Severity'].value_counts()
+
+print("\nAccident Severity")
+print(severity)
+
+plt.figure()
+severity.plot(kind='bar')
+plt.title("Accident Severity Distribution")
+plt.xlabel("Severity")
+plt.ylabel("Count")
+plt.show()
+
+# Step 9: Weather vs Accident
+
+weather = data['Weather'].value_counts()
+
+print("\nAccidents by Weather")
+print(weather)
+
+plt.figure()
+weather.plot(kind='bar')
+plt.title("Accidents by Weather Condition")
+plt.xlabel("Weather")
+plt.ylabel("Accidents")
+plt.show()
+
+# Step 10: Accidents by Time of Day
+
+time_accident = data['Time_of_Day'].value_counts()
+
+plt.figure()
+time_accident.plot(kind='bar')
+plt.title("Accidents by Time of Day")
+plt.xlabel("Time")
+plt.ylabel("Accidents")
+plt.show()
+
+# Step 11: Vehicles Involved Analysis
+
+vehicles = data['Vehicles_Involved'].value_counts()
+
+plt.figure()
+vehicles.plot(kind='bar')
+plt.title("Vehicles Involved in Accidents")
+plt.xlabel("Number of Vehicles")
+plt.ylabel("Accidents")
+plt.show()
+
+# Step 12: Monthly Accident Analysis
+
+month_accident = data['Month'].value_counts()
+
+plt.figure()
+month_accident.plot(kind='bar')
+plt.title("Accidents by Month")
+plt.xlabel("Month")
+plt.ylabel("Accidents")
+plt.show()
+
+# Step 13: Road Type Accident Analysis
+
+road = data['Road_Type'].value_counts()
+
+plt.figure()
+road.plot(kind='bar')
+plt.title("Accidents by Road Type")
+plt.xlabel("Road Type")
+plt.ylabel("Accidents")
+plt.show()
+
+# Step 14: Correlation Heatmap
+
+plt.figure()
+
+numeric_data = data.select_dtypes(include=np.number)
+
+corr = numeric_data.corr()
+
+sns.heatmap(corr, annot=True)
+
+plt.title("Correlation Heatmap")
+
+plt.show()
+
+# Step 15: Save Processed Dataset
+
+data.to_csv("processed_accident_data.csv", index=False)
+
+print("\nAnalysis Completed Successfully")
